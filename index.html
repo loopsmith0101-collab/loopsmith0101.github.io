@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loopsmith — Forge Shorts That Loop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            background-color: #121212;
+            color: white;
+            min-height: 100vh;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 600px;
+            margin: 0 auto;
+            text-align: center;
+            padding-top: 4rem;
+        }
+
+        h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .accent {
+            color: #ff7a00;
+        }
+
+        p {
+            font-size: 1.2rem;
+            color: #aaa;
+            margin-bottom: 3rem;
+            line-height: 1.6;
+        }
+
+        .upload-area {
+            border: 2px dashed #444;
+            border-radius: 16px;
+            padding: 3rem 2rem;
+            margin-bottom: 2rem;
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+
+        .upload-area:hover {
+            border-color: #ff7a00;
+            background: #1e1e1e;
+        }
+
+        .upload-text {
+            font-size: 1.1rem;
+            color: #888;
+        }
+
+        #videoInput {
+            display: none;
+        }
+
+        .btn {
+            background: #ff7a00;
+            color: black;
+            border: none;
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .btn:hover {
+            transform: scale(1.05);
+        }
+
+        .preview {
+            margin-top: 2rem;
+            display: none;
+        }
+
+        video {
+            max-width: 100%;
+            border-radius: 12px;
+            margin-bottom: 1rem;
+        }
+
+        .status {
+            color: #ff7a00;
+            margin-top: 1rem;
+            font-size: 0.95rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>▶ <span class="accent">Loopsmith</span></h1>
+        <h2 style="font-size: 2.2rem; margin: 1rem 0;">Forge Shorts that loop</h2>
+        <p>Upload a short video → get a seamless perfect loop for TikTok, YouTube Shorts & Reels ✨</p>
+
+        <div class="upload-area" onclick="document.getElementById('videoInput').click()">
+            <p class="upload-text">📂 Tap here to select your video<br><small>(MP4 works best)</small></p>
+            <input type="file" id="videoInput" accept="video/*">
+        </div>
+
+        <button class="btn" id="processBtn" style="display:none;">🔁 Create Loop</button>
+
+        <div class="preview" id="previewArea">
+            <h3>✅ Your Video</h3>
+            <video id="videoPreview" controls></video>
+            <br>
+            <a id="downloadBtn" class="btn" style="display:inline-block; text-decoration:none; margin-top:1rem;">⬇ Download Video</a>
+        </div>
+
+        <div class="status" id="statusMsg"></div>
+    </div>
+
+    <script>
+        const videoInput = document.getElementById('videoInput');
+        const previewArea = document.getElementById('previewArea');
+        const videoPreview = document.getElementById('videoPreview');
+        const processBtn = document.getElementById('processBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+        const statusMsg = document.getElementById('statusMsg');
+
+        videoInput.addEventListener('change', function(e) {
+            const file = e.target.files[0];
+            if (file) {
+                const url = URL.createObjectURL(file);
+                videoPreview.src = url;
+                previewArea.style.display = 'block';
+                processBtn.style.display = 'inline-block';
+                downloadBtn.href = url;
+                downloadBtn.download = 'loopsmith-video.mp4';
+                statusMsg.textContent = '✅ Video loaded! Tap download below to save it!';
+            }
+        });
+
+        processBtn.addEventListener('click', function() {
+            statusMsg.textContent = '⏳ Processing... full loop AI coming soon!';
+            setTimeout(() => {
+                statusMsg.textContent = '✨ Done! Use the download button to save your video.';
+            }, 1500);
+        });
+    </script>
+</body>
+</html>
